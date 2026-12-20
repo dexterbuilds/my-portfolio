@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Kirtiraj Jain — Applied AI Engineer</title>
+    <meta
+      name="description"
+      content="Kirtiraj Jain, applied AI engineer in Ahmedabad. Voice agents, enterprise AI workflows, manufacturing research and full-stack engineering."
+    />
+    <link rel="icon" href="assets/mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="play.css" />
+    <script defer src="main.js"></script>
+    <script defer src="sprite.js"></script>
+    <script defer src="game.js"></script>
+    <script defer src="puppy.js"></script>
+  </head>
+  <body id="top">
+    <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path
+          d="M5 19 19 5M5 5h14v14"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+        />
+      </symbol>
+      <symbol id="wave" viewBox="0 0 32 24">
+        <path
+          d="M2 10v4m4-7v10m4-14v18m4-13v8m4-15v22m4-17v12m4-10v8m4-6v4"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="github" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.2.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0C17.4 4.8 18.4 5 18.4 5c.7 1.7.3 3 .2 3.3.7.8 1.2 1.9 1.2 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"
+        />
+      </symbol>
+      <symbol id="linkedin" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          fill-rule="evenodd"
+          d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2ZM4 9h3.4v10.6H4Zm1.7-5.4a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM10 9v10.6h3.3v-5.2c0-3.3 3.8-3.6 3.8 0v5.2h3.3v-6c0-6.1-5.2-5.6-7.2-3.2V9Z"
+        />
+      </symbol>
+    </svg>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#top" aria-label="Kirtiraj Jain home"
+          >KJ<span>.</span></a
+        >
+        <nav id="nav">
+          <a href="#work">Work</a><a href="#experience">Experience</a
+          ><a href="#about">About</a>
+        </nav>
+        <a href="#contact" class="talk"
+          >Let’s talk <svg><use href="#arrow" /></svg
+        ></a>
+        <button
+          id="menu"
+          aria-label="Toggle navigation"
+          aria-controls="nav"
+          aria-expanded="false"
+        >
+          <i></i><i></i>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="hero wrap" aria-labelledby="name">
+        <div class="intro">
+          <div class="eyebrow">
+            <svg><use href="#wave" /></svg>Applied AI Engineer
+          </div>
+          <h1 id="name">Kirtiraj Jain<span>.</span></h1>
+          <p>
+            I build voice AI, agentic platforms, and the full-stack systems that
+            bring them to life.
+          </p>
+          <div class="actions">
+            <a class="cta" href="#work"
+              >View my work <svg><use href="#arrow" /></svg
+            ></a>
+            <a
+              class="social"
+              aria-label="GitHub"
+              href="https://github.com/dexterbuilds"
+              ><svg><use href="#github" /></svg
+            ></a>
+            <a
+              class="social"
+              aria-label="LinkedIn"
+              href="https://www.linkedin.com/in/kirtiraj-jain/"
+              ><svg><use href="#linkedin" /></svg
+            ></a>
+          </div>
+        </div>
+        <div class="art">
+          <svg class="signal" viewBox="0 0 600 220" aria-hidden="true"></svg>
+          <img
+            src="assets/kirtiraj.webp"
+            alt="Blue halftone portrait of Kirtiraj Jain wearing headphones"
+            fetchpriority="high"
+          />
+          <button
+            id="sound"
+            aria-pressed="false"
+            aria-label="Toggle Mozart’s Romance"
+          >
+            <svg><use href="#wave" /></svg><span>Play Mozart</span>
+          </button>
+        </div>
+      </section>
+      <section id="work" class="wrap block">
+        <div class="sectionHead">
+          <h2>Selected work<span>.</span></h2>
+          <div class="filters" role="group" aria-label="Filter projects">
+            <button aria-pressed="true">All</button
+            ><button aria-pressed="false">AI systems</button
+            ><button aria-pressed="false">Research</button
+            ><button aria-pressed="false">Full-stack</button>
+          </div>
+        </div>
+        <div id="cards"></div>
+      </section>
+      <section id="experience" class="wrap block split">
+        <h2>Experience<span>.</span></h2>
+        <div class="jobs">
+          <details open>
+            <summary>
+              Eligere Technologies<small
+                >Applied AI Engineer · Jun 2025 – Present</small
+              >
+            </summary>
+            <p>
+              I build real-time voice agents, AI workflows and sales training
+              simulations. My work spans model integrations, evaluation
+              frameworks and deployments on client infrastructure.
+            </p>
+          </details>
+          <details>
+            <summary>
+              FunnL<small>Full Stack Engineer · Feb 2025 – May 2025</small>
+            </summary>
+            <p>
+              I automated email scheduling, built analytics tools and developed
+              a Chrome extension for a B2B prospecting platform using Vue.js,
+              Laravel and PHP.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Ionic Wealth<small
+                >Full Stack Engineer · Mar 2024 – Jan 2025</small
+              >
+            </summary>
+            <p>
+              I built authentication services and mutual fund dashboard APIs,
+              integrated Value Research data and added database read replicas to
+              support growing traffic.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Eligere Technologies<small
+                >Full Stack Intern · Dec 2023 – Feb 2024</small
+              >
+            </summary>
+            <p>
+              I built Django services and React interfaces for managing hotels
+              and city tours, using PostgreSQL for storage and Strapi for
+              content.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section id="about" class="wrap block split">
+        <div>
+          <h2>About me<span>.</span></h2>
+          <div class="location">Ahmedabad, India <time></time></div>
+        </div>
+        <div>
+          <p class="lede">
+            I went from electrical engineering to business development to
+            building software. I still start with a conversation.
+          </p>
+          <p>
+            For a foundry, that meant listening to operators explain how they
+            catch defects. For automotive sales teams, it meant figuring out how
+            to keep a simulated customer’s voice clear on a weak mobile
+            connection.
+          </p>
+          <p>
+            That’s what draws me to forward deployed engineering. I like working
+            alongside the people who use a system, then following the problem
+            from the first interview to production.
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer id="contact">
+      <div class="wrap">
+        <h2>Let’s talk.</h2>
+        <p>Have a project in mind or a question about my work?</p>
+        <a class="talk" href="https://www.linkedin.com/in/kirtiraj-jain/"
+          >Connect on LinkedIn <svg><use href="#arrow" /></svg
+        ></a>
+        <div class="bottom">
+          <span>© <b id="year"></b> Kirtiraj Jain</span
+          ><a href="https://github.com/dexterbuilds">GitHub ↗</a
+          ><a href="#top">Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
+    <dialog id="project" aria-labelledby="caseTitle">
+      <form method="dialog"><button aria-label="Close project">×</button></form>
+      <article></article>
+    </dialog>
+    <button
+      hidden
+      id="puppy"
+      aria-label="Play Pup Catch"
+      aria-haspopup="dialog"
+      aria-controls="game"
+    >
+      <span class="invite" aria-hidden="true">Play with me?</span>
+      <canvas width="40" height="30" aria-hidden="true"></canvas>
+    </button>
+    <dialog id="game" aria-labelledby="gameTitle">
+      <div class="game-head">
+        <h2 id="gameTitle"><img src="assets/star.svg" alt="" />Pup Catch</h2>
+        <form method="dialog">
+          <button class="close" aria-label="Close game">×</button>
+        </form>
+      </div>
+      <div class="scores">
+        <span>Score <b id="points">0</b></span
+        ><span>Best <b id="best">0</b></span
+        ><span><b id="time">20</b>s</span>
+      </div>
+      <div class="field">
+        <canvas
+          width="480"
+          height="300"
+          aria-label="Move puppy with left and right arrows, touch, or pointer. Catch gold stars and avoid red bugs."
+        ></canvas>
+        <div class="overlay">
+          <h3 id="status" aria-live="polite">Catch the stars!</h3>
+          <p>
+            <img src="assets/star.svg" alt="Star" /> +1 point
+            <img src="assets/bug.svg" alt="Bug" /> −1 point
+          </p>
+          <button id="start" class="btn primary">Start game</button>
+        </div>
+      </div>
+      <div class="controls">
+        <button aria-label="Move left" data-move="-1">←</button>
+        <button id="pause" disabled>Pause</button>
+        <button aria-label="Move right" data-move="1">→</button>
+      </div>
+      <p class="hint">Use arrow keys or move your finger across the field.</p>
+      <label class="nap"
+        ><input type="checkbox" id="nap" /> Pause puppy roaming</label
+      >
+    </dialog>
+  </body>
+</html>

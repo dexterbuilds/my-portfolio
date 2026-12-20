@@ -1,0 +1,301 @@
+/* Keep game styles separate from the portfolio and its case studies. */
+#game {
+  --mono: Menlo, Consolas, monospace;
+  max-width: none;
+  max-height: 94dvh;
+}
+.game-head,
+.game-head h2,
+.scores,
+.controls,
+.overlay p,
+.nap {
+  display: flex;
+  align-items: center;
+}
+#game form {
+  position: static;
+  height: auto;
+  margin: 0;
+}
+#game h2 {
+  font-family: inherit;
+  font-weight: 650;
+}
+#game h3,
+#game p {
+  margin: 0;
+}
+#game button {
+  box-shadow: none;
+}
+#game .close:hover {
+  color: var(--blue);
+}
+#start {
+  width: auto;
+  height: 44px;
+  border-radius: 30px;
+  padding: 0 22px;
+  background: var(--ink);
+  color: white;
+  font-size: 15px;
+}
+#start:hover {
+  background: var(--blue);
+}
+#game .controls button {
+  width: auto;
+  font-size: 15px;
+}
+#game button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+.nap {
+  gap: 7px;
+  justify-content: center;
+  margin: 12px auto 0;
+  width: fit-content;
+  font-size: 13px;
+  cursor: pointer;
+}
+.nap input {
+  accent-color: var(--blue);
+  margin: 0;
+  width: 16px;
+  height: 16px;
+}
+#game {
+  width: min(540px, 94%);
+  padding: 24px;
+}
+.game-head,
+.scores,
+.controls {
+  justify-content: space-between;
+}
+.game-head h2 {
+  font-size: 26px;
+  gap: 10px;
+}
+.game-head img {
+  width: 34px;
+}
+.scores {
+  font: 15px var(--mono);
+  margin: 20px 0 12px;
+}
+.field {
+  position: relative;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #e2f3ef;
+}
+#game canvas {
+  width: 100%;
+  display: block;
+  touch-action: none;
+  image-rendering: pixelated;
+}
+.overlay {
+  background: #fcfbf6b0;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.overlay[hidden] {
+  display: none;
+}
+.overlay h3 {
+  font-size: clamp(21px, 4vw, 28px);
+  letter-spacing: -0.035em;
+}
+.overlay p {
+  font: 14px var(--mono);
+  gap: 8px;
+}
+.overlay p img {
+  width: 21px;
+}
+.overlay p img + img {
+  margin-left: 12px;
+}
+.controls {
+  gap: 10px;
+  margin: 16px 0 12px;
+}
+.controls button {
+  border: 1px solid #c6c5bd;
+  flex: 1;
+  border-radius: 8px;
+  background: white;
+  height: 44px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  font-weight: 560;
+}
+.controls [data-move] {
+  font: 22px var(--mono);
+}
+.controls button:active {
+  background: #ffd4a0;
+}
+.hint {
+  font-size: 14px;
+  color: var(--muted);
+  text-align: center;
+}
+@media (max-height: 550px) and (min-width: 550px) {
+  #game[open] {
+    width: min(96%, 700px);
+    max-height: 96dvh;
+    padding: 12px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 184px;
+    grid-template-rows: auto auto auto auto;
+    gap: 6px 16px;
+    align-items: center;
+  }
+  .field {
+    grid-column: 1;
+    grid-row: 1/5;
+    width: min(100%, 140dvh);
+    margin: auto;
+  }
+  .game-head,
+  .scores,
+  .controls,
+  .hint {
+    grid-column: 2;
+    margin: 0;
+  }
+  .game-head h2 {
+    font-size: 19px;
+    gap: 6px;
+  }
+  .game-head img {
+    width: 25px;
+  }
+  .scores,
+  .hint {
+    font-size: 12px;
+  }
+  .controls {
+    gap: 6px;
+  }
+  .controls button {
+    font-size: 14px;
+  }
+  .overlay {
+    gap: 7px;
+  }
+}
+
+@media (max-width: 600px) {
+  #game {
+    padding: 14px;
+  }
+  .overlay {
+    gap: 8px;
+  }
+  .hint {
+    font-size: 13px;
+  }
+}
+@media (max-height: 550px) and (min-width: 550px) {
+  #game[open] {
+    grid-template-rows: auto auto auto auto auto;
+  }
+  .field {
+    grid-row: 1/6;
+  }
+  .nap {
+    grid-column: 2;
+    margin: 0 auto;
+  }
+}
+
+/* Feet rest on section dividers. Only the sprite and visible invitation accept clicks. */
+#puppy {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 80px;
+  height: 60px;
+  z-index: 4;
+  border-radius: 14px;
+  transition: none;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#puppy canvas {
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  display: block;
+  filter: drop-shadow(0 1px 0 white) drop-shadow(0 0 1px #fff);
+}
+#puppy .invite {
+  position: absolute;
+  bottom: calc(100% + 5px);
+  left: 50%;
+  transform: translate(-50%, 5px);
+  border-radius: 14px;
+  background: var(--blue);
+  box-shadow: 0 2px 8px #152dde1a;
+  color: white;
+  white-space: nowrap;
+  padding: 7px 12px;
+  font:
+    500 12px/1.2 "Helvetica Neue",
+    Arial,
+    sans-serif;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 0.16s,
+    transform 0.16s;
+}
+.invite::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 5px);
+  bottom: -4px;
+  background: inherit;
+  width: 10px;
+  height: 10px;
+  transform: rotate(45deg);
+}
+#puppy:is(.calling, :focus-visible, :hover) .invite {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+#puppy .invite::before {
+  content: "";
+  position: absolute;
+  inset: 100% 0 -12px;
+}
+body:has(dialog[open], nav.open) #puppy {
+  visibility: hidden;
+}
+@media (max-width: 960px) {
+  #puppy {
+    width: 64px;
+    height: 48px;
+  }
+  #puppy .invite {
+    font-size: 11px;
+    padding: 6px 9px;
+  }
+}
