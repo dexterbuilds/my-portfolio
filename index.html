@@ -9,9 +9,9 @@
       content="Kirtiraj Jain, applied AI engineer in Ahmedabad. Voice agents, enterprise AI workflows, manufacturing research and full-stack engineering."
     />
     <link rel="icon" href="assets/mark.svg" />
-    <link rel="stylesheet" href="style.css?v=4" />
+    <link rel="stylesheet" href="style.css?v=5" />
     <link rel="stylesheet" href="play.css" />
-    <script defer src="main.js?v=4"></script>
+    <script defer src="main.js?v=5"></script>
     <script defer src="sprite.js"></script>
     <script defer src="game.js"></script>
     <script defer src="puppy.js?v=4"></script>
@@ -81,30 +81,54 @@
               <a class="cta" href="#work"
                 >View my work <svg><use href="#arrow" /></svg
               ></a>
-              <a
-                class="social"
-                aria-label="GitHub"
-                href="https://github.com/dexterbuilds"
-                ><svg><use href="#github" /></svg
-              ></a>
-              <a
-                class="social"
-                aria-label="LinkedIn"
-                href="https://www.linkedin.com/in/kirtiraj-jain/"
-                ><svg><use href="#linkedin" /></svg
-              ></a>
-              <a
-                class="social"
-                aria-label="X"
-                href="https://x.com/kirtirajjain"
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    fill="currentColor"
-                    d="M18.9 2H22l-7.6 8.7L23.3 22h-7L10.8 15l-6.1 7H1.5l7.8-8.9L.7 2h7.2l5 6.6L18.9 2Zm-1.1 18h1.9L6.8 3.9H4.7Z"
-                  />
-                </svg>
-              </a>
+              <div class="social-dock">
+                <button
+                  id="social-toggle"
+                  aria-label="Social profiles"
+                  aria-expanded="false"
+                  aria-controls="social-links"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    aria-hidden="true"
+                  >
+                    <circle cx="6" cy="12" r="3" />
+                    <circle cx="18" cy="5" r="3" />
+                    <circle cx="18" cy="19" r="3" />
+                    <path d="M8.6 10.5 15.4 6.5M8.6 13.5 15.4 17.5" />
+                  </svg>
+                  <span aria-hidden="true">×</span>
+                </button>
+                <div id="social-links">
+                  <a
+                    class="social"
+                    aria-label="GitHub"
+                    href="https://github.com/dexterbuilds"
+                    ><svg><use href="#github" /></svg
+                  ></a>
+                  <a
+                    class="social"
+                    aria-label="LinkedIn"
+                    href="https://www.linkedin.com/in/kirtiraj-jain/"
+                    ><svg><use href="#linkedin" /></svg
+                  ></a>
+                  <a
+                    class="social"
+                    aria-label="X (Twitter)"
+                    href="https://x.com/kirtirajjain"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        fill="currentColor"
+                        d="M18.9 2H22l-7.6 8.7L23.3 22h-7L10.8 15l-6.1 7H1.5l7.8-8.9L.7 2h7.2l5 6.6L18.9 2Zm-1.1 18h1.9L6.8 3.9H4.7Z"
+                      />
+                    </svg>
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
           <div class="art">

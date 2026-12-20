@@ -289,3 +289,32 @@ function switchView() {
 }
 window.addEventListener("hashchange", switchView);
 switchView();
+
+const socialToggle = $("#social-toggle");
+const socialDock = $(".social-dock");
+function closeSocials() {
+  socialToggle.setAttribute("aria-expanded", "false");
+}
+socialToggle.onclick = () => {
+  socialToggle.setAttribute(
+    "aria-expanded",
+    String(socialToggle.getAttribute("aria-expanded") !== "true"),
+  );
+};
+document.addEventListener("click", (event) => {
+  if (!socialToggle.contains(event.target)) closeSocials();
+});
+document.addEventListener("focusin", (event) => {
+  if (!socialDock.contains(event.target)) closeSocials();
+});
+document.addEventListener("keydown", (event) => {
+  if (
+    event.key === "Escape" &&
+    socialToggle.getAttribute("aria-expanded") === "true"
+  ) {
+    closeSocials();
+    socialToggle.focus();
+  }
+});
+matchMedia("(max-width: 740px)").addEventListener("change", closeSocials);
+window.addEventListener("hashchange", closeSocials);

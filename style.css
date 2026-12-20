@@ -699,3 +699,70 @@ html {
     scroll-padding-top: 110px;
   }
 }
+
+.social-dock,
+#social-links {
+  display: contents;
+}
+#social-toggle {
+  display: none;
+}
+@media (max-width: 740px) {
+  .social-dock {
+    position: relative;
+    display: block;
+    margin-left: auto;
+    z-index: 6;
+  }
+  #social-toggle,
+  .social-dock .social {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+  }
+  #social-toggle {
+    border: 1px solid var(--line);
+    background: white;
+  }
+  #social-toggle svg {
+    width: 21px;
+    height: 21px;
+  }
+  #social-toggle span,
+  #social-links,
+  #social-toggle[aria-expanded="true"] svg {
+    display: none;
+  }
+  #social-toggle[aria-expanded="true"] {
+    background: var(--blue);
+    color: white;
+    border-color: var(--blue);
+  }
+  #social-toggle[aria-expanded="true"] span {
+    display: block;
+    font:
+      26px/1 Arial,
+      sans-serif;
+  }
+  #social-toggle[aria-expanded="true"] + #social-links {
+    display: grid;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: -4px;
+    background: white;
+    border: 1px solid var(--line);
+    padding: 3px;
+    border-radius: 32px;
+    box-shadow: 0 6px 20px #080b211a;
+  }
+  .social-dock .social:hover {
+    transform: none;
+    background: #edf0ff;
+  }
+  .social-dock .social svg {
+    width: 21px;
+    height: 21px;
+  }
+}
