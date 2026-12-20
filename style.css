@@ -543,40 +543,6 @@ article a {
     gap: 9px;
     margin-left: auto;
   }
-  #menu {
-    display: grid;
-    width: 40px;
-    height: 40px;
-    align-content: center;
-    justify-items: center;
-    gap: 6px;
-    margin-left: 12px;
-  }
-  #menu i {
-    width: 23px;
-    height: 1.5px;
-    background: currentColor;
-  }
-  #menu[aria-expanded="true"] i:first-child {
-    transform: translateY(3.75px) rotate(45deg);
-  }
-  #menu[aria-expanded="true"] i + i {
-    transform: translateY(-3.75px) rotate(-45deg);
-  }
-  nav {
-    display: none;
-    top: 70px;
-    z-index: 5;
-    width: 100vw;
-    background: var(--paper);
-    padding: 22px 5.5vw;
-    border-bottom: 1px solid var(--line);
-    justify-content: space-between;
-    gap: 10px;
-  }
-  nav.open {
-    display: flex;
-  }
   .hero,
   .split,
   #cards {
@@ -695,14 +661,41 @@ nav {
     gap: 8px;
   }
 }
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 8;
+  background: var(--paper);
+}
+html {
+  scroll-padding-top: 102px;
+}
+#nav [aria-current] {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
 @media (max-width: 740px) {
-  nav.open {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    padding-block: 12px;
+  .bar {
+    height: auto;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding-top: 10px;
   }
-  nav a {
-    padding: 11px 0;
+  #nav {
+    grid-column: 1/-1;
+    grid-row: 2;
+    position: static;
+    transform: none;
+    justify-content: space-between;
+    gap: 4px;
+    font-size: clamp(11px, 3.35vw, 15px);
+  }
+  #nav a {
+    padding: 13px 0;
+  }
+  html {
+    scroll-padding-top: 110px;
   }
 }

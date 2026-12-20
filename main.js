@@ -199,22 +199,6 @@ filters.forEach(
       );
     }),
 );
-const menu = $("#menu"),
-  nav = $("#nav");
-function setMenu(open) {
-  menu.setAttribute("aria-expanded", String(open));
-  nav.classList.toggle("open", open);
-}
-menu.onclick = () => setMenu(!nav.classList.contains("open"));
-document.addEventListener("click", (e) => {
-  if (!menu.contains(e.target)) setMenu(false);
-});
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && nav.classList.contains("open")) {
-    setMenu(false);
-    menu.focus();
-  }
-});
 $("#year").textContent = new Date().getFullYear();
 const clock = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Asia/Kolkata",
@@ -283,7 +267,25 @@ document.addEventListener("visibilitychange", () => {
   if (document.hidden) music.pause();
 });
 
-// Keep links shared before the collections had their own pages working.
-if (location.hash === "#apps" || location.hash === "#reading") {
-  location.replace(location.hash.slice(1) + ".html");
+const portfolioTitle = document.title;
+function switchView() {
+  const tab = location.hash.slice(1);
+  const collection = tab === "apps" || tab === "reading";
+  $("#portfolio-content").hidden = collection;
+  $("#puppy").hidden = collection;
+  for (const panel of document.querySelectorAll("[data-view]")) {
+    panel.hidden = panel.dataset.view !== tab;
+  }
+  for (const link of document.querySelectorAll("#nav a")) {
+    if (link.hash === location.hash) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
+  document.title = collection
+    ? $("#nav [aria-current]").textContent + " — Kirtiraj Jain"
+    : portfolioTitle;
+  if (collection) window.scrollTo({ top: 0, behavior: "instant" });
+  else if (tab)
+    document.getElementById(tab)?.scrollIntoView({ behavior: "instant" });
 }
+window.addEventListener("hashchange", switchView);
+switchView();

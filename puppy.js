@@ -133,7 +133,11 @@
   function resume() {
     clearTimeout(timer);
     cancelAnimationFrame(frame);
-    if (document.hidden || document.querySelector("dialog[open],nav.open"))
+    if (
+      pup.hidden ||
+      document.hidden ||
+      document.querySelector("dialog[open],nav.open")
+    )
       return;
     walking = false;
     const now = performance.now();
@@ -169,8 +173,9 @@
     }),
   );
   document.addEventListener("visibilitychange", resume);
+  watch.observe(pup, { attributes: true, attributeFilter: ["hidden"] });
   reduce.addEventListener("change", resume);
-  pup.hidden = false;
+  pup.hidden = document.querySelector("#portfolio-content").hidden;
   resume();
   invite(performance.now() - 400);
   pup.classList.toggle("calling", !nap.checked && !reduce.matches);
