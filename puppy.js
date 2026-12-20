@@ -44,7 +44,9 @@
     width = pup.offsetWidth;
     height = pup.offsetHeight;
     const view = document.documentElement.clientWidth;
-    const first = rails[0].getBoundingClientRect();
+    const first = (
+      document.querySelector(".poster:target") || rails[0]
+    ).getBoundingClientRect();
     const bottom = innerHeight - 12;
     const line = rails
       .map((el) => el.getBoundingClientRect().top)

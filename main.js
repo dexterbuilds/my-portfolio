@@ -276,7 +276,35 @@ sound.onclick = () => {
     showPlayback(false);
   }
 };
-music.onpause = () => { if (music.paused) showPlayback(false); };
+music.onpause = () => {
+  if (music.paused) showPlayback(false);
+};
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) music.pause();
 });
+
+// Use native fragment history for collection tabs and portfolio sections.
+const homeTitle = document.title;
+let collectionOpen = false;
+function syncCollection() {
+  const panel = document.querySelector(".poster:target");
+  for (const link of document.querySelectorAll("#nav a, .collections a")) {
+    if (panel && link.hash === location.hash)
+      link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
+  document.title = panel
+    ? panel.querySelector("h2").textContent.slice(0, -1) + " — Kirtiraj Jain"
+    : homeTitle;
+  if (panel) {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  } else if (collectionOpen) {
+    const section =
+      document.getElementById(location.hash.slice(1)) || document.body;
+    section.scrollIntoView({ behavior: "instant" });
+  }
+  collectionOpen = Boolean(panel);
+}
+window.addEventListener("hashchange", syncCollection);
+window.addEventListener("load", syncCollection);
+syncCollection();
