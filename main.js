@@ -316,5 +316,12 @@ document.addEventListener("keydown", (event) => {
     socialToggle.focus();
   }
 });
-matchMedia("(max-width: 740px)").addEventListener("change", closeSocials);
+const compactScreen = matchMedia("(max-width: 740px)");
+function positionSocials() {
+  closeSocials();
+  // Keep the mobile dock outside the home panel so it stays visible on all tabs.
+  (compactScreen.matches ? document.body : $(".actions")).append(socialDock);
+}
+compactScreen.addEventListener("change", positionSocials);
+positionSocials();
 window.addEventListener("hashchange", closeSocials);
