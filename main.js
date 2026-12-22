@@ -102,6 +102,18 @@ const projects = [
 
 const dialog = $("#project");
 const cards = $("#cards");
+const contributions = [
+  { name: "Remotion", description: "Video creation with React", pulls: [["Rendering completion sound", "3315"], ["Watch static files", "3107"], ["Static files documentation", "3082"]], repo: "remotion-dev/remotion" },
+  { name: "Agenta", description: "LLM evaluation and experimentation", pulls: [["Edit custom code evaluations", "718"], ["AI critique visibility", "628"], ["Code evaluation view", "619"], ["Similarity threshold state", "614"]], repo: "Agenta-AI/agenta" },
+  { name: "Twenty", description: "Open-source CRM", pulls: [["Favourite button styling", "2128"]], repo: "twentyhq/twenty" },
+];
+const ossProjects = $("#oss-projects");
+contributions.forEach(({ name, description, pulls, repo }) => {
+  const card = document.createElement("article");
+  card.className = "oss-card";
+  card.innerHTML = `<div class="oss-card-top"><h3>${name}</h3><span>${pulls.length} merged ${pulls.length === 1 ? "PR" : "PRs"}</span></div><p>${description}</p><ul>${pulls.map(([title, number]) => `<li><a href="https://github.com/${repo}/pull/${number}" target="_blank" rel="noopener noreferrer">${title} <span aria-hidden="true">↗</span></a></li>`).join("")}</ul>`;
+  ossProjects.append(card);
+});
 const drawArt = (canvas, i) => {
   canvas.width = 1280;
   canvas.height = 700;
@@ -173,7 +185,7 @@ projects.forEach((p, i) => {
   cards.append(card);
   if (i !== 1) drawArt(card.querySelector("canvas"), i);
   card.onclick = () => {
-    $("article").innerHTML =
+    dialog.querySelector("article").innerHTML =
       `<div class="meta">${p.client}</div><h2 id="caseTitle">${p.title}</h2>
     ${p.sections.map(([title, body]) => `<h3>${title}</h3><p>${body}</p>`).join("")}
     <div class="stack">${p.stack}</div>
@@ -292,6 +304,7 @@ switchView();
 
 const socialToggle = $("#social-toggle");
 const socialDock = $(".social-dock");
+document.body.append(socialDock);
 function closeSocials() {
   socialToggle.setAttribute("aria-expanded", "false");
 }
@@ -301,8 +314,14 @@ socialToggle.onclick = () => {
     String(socialToggle.getAttribute("aria-expanded") !== "true"),
   );
 };
+socialDock.addEventListener("pointerenter", (event) => {
+  if (event.pointerType === "mouse") socialToggle.setAttribute("aria-expanded", "true");
+});
+socialDock.addEventListener("pointerleave", (event) => {
+  if (event.pointerType === "mouse") closeSocials();
+});
 document.addEventListener("click", (event) => {
-  if (!socialToggle.contains(event.target)) closeSocials();
+  if (!socialDock.contains(event.target)) closeSocials();
 });
 document.addEventListener("focusin", (event) => {
   if (!socialDock.contains(event.target)) closeSocials();
@@ -316,12 +335,4 @@ document.addEventListener("keydown", (event) => {
     socialToggle.focus();
   }
 });
-const compactScreen = matchMedia("(max-width: 740px)");
-function positionSocials() {
-  closeSocials();
-  // Keep the mobile dock outside the home panel so it stays visible on all tabs.
-  (compactScreen.matches ? document.body : $(".actions")).append(socialDock);
-}
-compactScreen.addEventListener("change", positionSocials);
-positionSocials();
 window.addEventListener("hashchange", closeSocials);
