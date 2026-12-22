@@ -65,7 +65,7 @@ const projects = [
     sections: [
       [
         "Connecting models and tools",
-        "I built orchestration infrastructure for AI workflows that can use different LLM providers. I also created custom plugins so voice agents could look up information in client applications.",
+        "I built enterprise agent harnesses with LangChain and LangGraph, alongside orchestration infrastructure for workflows using different LLM providers. I also created custom plugins so voice agents could look up information in client applications.",
       ],
       [
         "Keeping data under client control",
@@ -73,11 +73,11 @@ const projects = [
       ],
       [
         "Evaluating agent behavior",
-        "I built automated testing frameworks to evaluate agent workflows and debug issues before release.",
+        "I used Langfuse for tracing, observability and evaluations, and built automated testing frameworks to debug agent workflows before release.",
       ],
     ],
     stack:
-      "LLM integration · Agent orchestration · Webhooks · Automated evaluation",
+      "LangChain · LangGraph · Langfuse · Agent orchestration · Evaluations",
   },
   {
     title: "Scaling B2B email outreach",
