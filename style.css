@@ -769,3 +769,8 @@ html {
 #social-toggle[aria-expanded="true"] { background: var(--blue); color: white; }
 #social-toggle[aria-expanded="true"] span { display: block; font: 26px/1 Arial, sans-serif; }
 #social-toggle[aria-expanded="true"] + #social-links { display: flex; padding-inline: 3px; }
+.social-dock .mobile-resume { display: none; }
+@media (max-width: 740px) {
+  .actions .resume-button { display: none; }
+  .social-dock .mobile-resume { display: grid; }
+}
